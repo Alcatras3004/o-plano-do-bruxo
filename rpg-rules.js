@@ -653,7 +653,8 @@ window.RPG={
     "Ataque": "Ação ofensiva, inclusive magia ofensiva.",
     "Social": "Comando e interações sociais.",
     "Utilidade": "Suporte convencional e equipamentos.",
-    "Passiva": "Efeito permanente ou automático; não consome ação."
+    "Passiva": "Efeito permanente ou automático; não consome ação.",
+    "Reação": "Uma por turno, conforme gatilho; não consome Ataque."
   },
   "actionIcons": {
     "Movimento": "M5 3H17V14L24 18V23H3V16L5 12Z M3 20H24 M7 7H14 M7 10H14",
@@ -661,7 +662,8 @@ window.RPG={
     "Ataque": "M4 20L20 4M15 4H20V9M3 16L8 21M3 21L6 18",
     "Social": "M12 3A4 4 0 1 0 12 11A4 4 0 1 0 12 3 M3 21V18Q3 13 12 13Q21 13 21 18V21Z",
     "Utilidade": "M21 3L16 8L12 4L8 8L10 12L3 19L5 21L12 14L16 16L20 12L16 8",
-    "Passiva": "M2 19H22M5 16A7 7 0 0 1 19 16M12 2V6M3 7L6 10M21 7L18 10M1 13H4M20 13H23"
+    "Passiva": "M2 19H22M5 16A7 7 0 0 1 19 16M12 2V6M3 7L6 10M21 7L18 10M1 13H4M20 13H23",
+    "Reação": "M9 10 4 15l5 5M4 15h10a6 6 0 0 0 0-12"
   },
   "actionMap": {
     "Táticas de Assalto": "Utilidade",
@@ -792,7 +794,7 @@ window.RPG={
     "Pânico": [
       "Mental",
       false,
-      "Rola 1d6 junto a cada teste; descarta resultados inferiores ao Dado de Pânico. O d6 não soma ao teste. Ao obter 6, termina a condição."
+      "Rola 1d6 junto a cada teste; descarta resultados inferiores ao Dado de Pânico. O d6 não soma ao teste. Ao obter 6, termina a condição. Também conta para críticos positivos e negativos."
     ],
     "Confuso": [
       "Mental",
@@ -817,7 +819,7 @@ window.RPG={
     "Em Chamas": [
       "Ambiental",
       true,
-      "1 de dano e 1 de Dano Moral por stack ao final do turno. Pode gastar 3 pontos de Movimento para apagar as chamas."
+      "1 de dano por stack ignorando Mitigação e 1 de Dano Moral por stack ao final do turno. Pode gastar 3 pontos de Movimento para apagar as chamas."
     ],
     "Congelado": [
       "Ambiental",
@@ -844,5 +846,500 @@ window.RPG={
       false,
       "Perde 1 de Mitigação ao final do turno, mínimo zero; restauração por tratamento ou reparação."
     ]
+  },
+  "weaponCategories": {
+    "RS": "Ranged — Simples",
+    "RE": "Ranged — Especiais",
+    "RH": "Ranged — Heavy Weapons",
+    "MS": "Melee — Simples",
+    "MM": "Melee — Marciais"
+  },
+  "weaponSlots": {
+    "RS": 3,
+    "RE": 2,
+    "RH": 1,
+    "MS": 3,
+    "MM": 2
+  },
+  "weapons": {
+    "Handgun": {
+      "cat": "RS",
+      "damage": 4,
+      "range": 2,
+      "ammo": 6,
+      "hands": 1,
+      "attr": "",
+      "req": 4,
+      "attacks": 2,
+      "ability": "Empunhadura dupla: Mente d6; dois testes separados, −1 passo de mira. Combinar com Disparo Duplo permite quatro tiros, −2 passos.",
+      "tech": "cin"
+    },
+    "Handgun de Laser": {
+      "cat": "RS",
+      "damage": 4,
+      "range": 1,
+      "ammo": "∞",
+      "hands": 1,
+      "attr": "",
+      "req": 4,
+      "attacks": 2,
+      "ability": "Empunhadura dupla, inclusive com Handgun convencional; sem recarga.",
+      "tech": "laser"
+    },
+    "SMG": {
+      "cat": "RS",
+      "damage": 4,
+      "range": 3,
+      "ammo": 5,
+      "hands": 2,
+      "attr": "",
+      "req": 4,
+      "attacks": 2,
+      "ability": "",
+      "tech": "cin"
+    },
+    "Rifle de Assalto": {
+      "cat": "RS",
+      "damage": 6,
+      "range": 4,
+      "ammo": 4,
+      "hands": 2,
+      "attr": "",
+      "req": 4,
+      "attacks": 2,
+      "ability": "",
+      "tech": "cin"
+    },
+    "Fuzil": {
+      "cat": "RS",
+      "damage": 8,
+      "range": 6,
+      "ammo": 3,
+      "hands": 2,
+      "attr": "Corpo",
+      "req": 6,
+      "attacks": 1,
+      "ability": "",
+      "tech": "cin"
+    },
+    "Fuzil de Laser": {
+      "cat": "RS",
+      "damage": 6,
+      "range": 6,
+      "ammo": "∞",
+      "hands": 2,
+      "attr": "",
+      "req": 4,
+      "attacks": 2,
+      "ability": "Sem recarga.",
+      "tech": "laser"
+    },
+    "Espingarda": {
+      "cat": "RS",
+      "damage": 10,
+      "range": 2,
+      "ammo": 3,
+      "hands": 2,
+      "attr": "Corpo",
+      "req": 6,
+      "attacks": 1,
+      "ability": "",
+      "tech": "cin"
+    },
+    "Arco/Besta": {
+      "cat": "RS",
+      "damage": 6,
+      "range": 5,
+      "ammo": "Inventário",
+      "hands": 2,
+      "attr": "",
+      "req": 4,
+      "attacks": 1,
+      "ability": "Cada disparo consome flecha ou virote; pode recuperar gratuitamente projéteis alojados no inimigo ao chegar até ele.",
+      "tech": ""
+    },
+    "Fuzil de Precisão": {
+      "cat": "RE",
+      "damage": 12,
+      "range": 12,
+      "ammo": 3,
+      "hands": 2,
+      "attr": "Mente",
+      "req": 6,
+      "attacks": 1,
+      "ability": "Set Up: não pode mover-se e disparar no mesmo turno.",
+      "tech": "cin"
+    },
+    "LMG": {
+      "cat": "RE",
+      "damage": 6,
+      "range": 5,
+      "ammo": 12,
+      "hands": 2,
+      "attr": "Corpo",
+      "req": 8,
+      "attacks": 12,
+      "ability": "Full Auto: quantos disparos desejar, limitados pela munição; cada disparo adicional reduz o dado de mira em mais um passo (mínimo d4). Testes independentes.",
+      "tech": "cin"
+    },
+    "Lança-Granadas": {
+      "cat": "RE",
+      "damage": 6,
+      "range": 6,
+      "ammo": "Inventário",
+      "hands": 2,
+      "attr": "Mente",
+      "req": 6,
+      "attacks": 1,
+      "ability": "Impacto Direto: consome granada do inventário; acerto direto causa 1d6 antes da explosão; erro também erra a explosão. Pode disparar no chão, causando só os efeitos da granada.",
+      "tech": ""
+    },
+    "Lança-Foguetes": {
+      "cat": "RE",
+      "damage": 12,
+      "range": 6,
+      "ammo": 1,
+      "hands": 2,
+      "attr": "Corpo",
+      "req": 8,
+      "attacks": 1,
+      "ability": "Quebra de Blindagem: após o dano, reduz até 2 de Mitigação atual até fim do combate, sem dívida abaixo de zero. Dano Colateral: oito quadrados adjacentes recebem metade do dano rolado após crítico, antes da Mitigação, arredondada para baixo; cada alvo aplica sua Mitigação.",
+      "tech": ""
+    },
+    "Melta": {
+      "cat": "RE",
+      "damage": 12,
+      "range": 2,
+      "ammo": 1,
+      "hands": 2,
+      "attr": "Corpo",
+      "req": 6,
+      "attacks": 1,
+      "ability": "Antiblindagem: acerto contra veículo é crítico ×2; crítico natural contra veículo recebe +1 ao multiplicador. Dispara Promethium.",
+      "tech": ""
+    },
+    "Rifle de Plasma": {
+      "cat": "RE",
+      "damage": 8,
+      "range": 6,
+      "ammo": 3,
+      "hands": 2,
+      "attr": "Emoção",
+      "req": 8,
+      "attacks": 1,
+      "ability": "Plasma: ignora 1 de Mitigação. Sobrecarga: ignora toda Mitigação; role d6, em 6 explode, causa dano máximo ao portador e quebra.",
+      "tech": "plasma"
+    },
+    "Lança-Chamas": {
+      "cat": "RE",
+      "damage": 4,
+      "range": 3,
+      "ammo": 4,
+      "hands": 2,
+      "attr": "Emoção",
+      "req": 6,
+      "attacks": 1,
+      "ability": "Incinerar: linha de três quadrados; alvos atingidos recebem dano e Em Chamas I.",
+      "tech": ""
+    },
+    "Canhão": {
+      "cat": "RH",
+      "damage": 12,
+      "range": 6,
+      "ammo": 2,
+      "hands": 2,
+      "attr": "Corpo",
+      "req": 10,
+      "attacks": 1,
+      "ability": "Bombardeio: ignora bônus de Defesa de terreno; acerto aplica Derrubado e Fraturado I.",
+      "tech": "cin"
+    },
+    "Lança-Chamas Pesado": {
+      "cat": "RH",
+      "damage": 6,
+      "range": 3,
+      "ammo": 4,
+      "hands": 2,
+      "attr": "Corpo",
+      "req": 8,
+      "attacks": 1,
+      "ability": "Incinerar Pesado: cone 1/3/5, nove quadrados; dano integral e Em Chamas I nos alvos atingidos.",
+      "tech": ""
+    },
+    "Canhão de Melta": {
+      "cat": "RH",
+      "damage": 12,
+      "range": 2,
+      "ammo": 2,
+      "hands": 2,
+      "attr": "Corpo",
+      "req": 10,
+      "attacks": 1,
+      "ability": "Antiblindagem como Melta; Feixe Expandido: cone 1/3, quatro quadrados.",
+      "tech": ""
+    },
+    "Canhão de Plasma": {
+      "cat": "RH",
+      "damage": 12,
+      "range": 6,
+      "ammo": 2,
+      "hands": 2,
+      "attr": "Emoção",
+      "req": 10,
+      "attacks": 1,
+      "ability": "Plasma: ignora 1 de Mitigação. Sobrecarga Pesada: ignora toda Mitigação e causa dano integral em cruz de cinco quadrados; d6=6 explode, causa dano máximo ao portador e quebra. Não ignora cobertura.",
+      "tech": "plasma"
+    },
+    "Canhão de Laser": {
+      "cat": "RH",
+      "damage": 10,
+      "range": 6,
+      "ammo": 3,
+      "hands": 2,
+      "attr": "Corpo",
+      "req": 10,
+      "attacks": 1,
+      "ability": "Feixe Perfurante: dano integral em linha de seis quadrados; ignora 1 de Mitigação de cada alvo.",
+      "tech": "laser"
+    },
+    "Canhão Gravitacional": {
+      "cat": "RH",
+      "damage": 8,
+      "range": 6,
+      "ammo": 3,
+      "hands": 2,
+      "attr": "Mente",
+      "req": 10,
+      "attacks": 1,
+      "ability": "Colapso Gravitacional: acerto contra alvo de N>1 quadrados é crítico ×N; +1 por quadrado além do segundo. Não garante acerto.",
+      "tech": ""
+    },
+    "Desarmado": {
+      "cat": "MS",
+      "damage": 1,
+      "range": 1,
+      "ammo": null,
+      "hands": 0,
+      "attr": "",
+      "req": 4,
+      "attacks": 2,
+      "ability": "Dano fixo de 1.",
+      "tech": ""
+    },
+    "Faca": {
+      "cat": "MS",
+      "damage": 4,
+      "range": 1,
+      "ammo": null,
+      "hands": 1,
+      "attr": "",
+      "req": 4,
+      "attacks": 2,
+      "ability": "",
+      "tech": ""
+    },
+    "Bastão": {
+      "cat": "MS",
+      "damage": 6,
+      "range": 1,
+      "ammo": null,
+      "hands": 1,
+      "attr": "",
+      "req": 4,
+      "attacks": 2,
+      "ability": "",
+      "tech": ""
+    },
+    "Cajado": {
+      "cat": "MS",
+      "damage": 6,
+      "range": 2,
+      "ammo": null,
+      "hands": 2,
+      "attr": "Mente",
+      "req": 6,
+      "attacks": 1,
+      "ability": "Canalizador: +1 Mana máxima enquanto equipado.",
+      "tech": ""
+    },
+    "Machadinha": {
+      "cat": "MS",
+      "damage": 6,
+      "range": 1,
+      "ammo": null,
+      "hands": 1,
+      "attr": "",
+      "req": 4,
+      "attacks": 2,
+      "ability": "",
+      "tech": ""
+    },
+    "Facão": {
+      "cat": "MS",
+      "damage": 6,
+      "range": 1,
+      "ammo": null,
+      "hands": 1,
+      "attr": "",
+      "req": 4,
+      "attacks": 2,
+      "ability": "",
+      "tech": ""
+    },
+    "Lança": {
+      "cat": "MS",
+      "damage": 8,
+      "range": 2,
+      "ammo": null,
+      "hands": 2,
+      "attr": "Corpo",
+      "req": 6,
+      "attacks": 1,
+      "ability": "",
+      "tech": ""
+    },
+    "Espada": {
+      "cat": "MM",
+      "damage": 8,
+      "range": 1,
+      "ammo": null,
+      "hands": 1,
+      "attr": "Corpo",
+      "req": 6,
+      "attacks": 2,
+      "ability": "",
+      "tech": ""
+    },
+    "Rapieira": {
+      "cat": "MM",
+      "damage": 6,
+      "range": 1,
+      "ammo": null,
+      "hands": 1,
+      "attr": "Mente",
+      "req": 6,
+      "attacks": 2,
+      "ability": "",
+      "tech": ""
+    },
+    "Machado de Guerra": {
+      "cat": "MM",
+      "damage": 10,
+      "range": 1,
+      "ammo": null,
+      "hands": 2,
+      "attr": "Corpo",
+      "req": 8,
+      "attacks": 1,
+      "ability": "",
+      "tech": ""
+    },
+    "Espada de Duas Mãos": {
+      "cat": "MM",
+      "damage": 12,
+      "range": 1,
+      "ammo": null,
+      "hands": 2,
+      "attr": "Corpo",
+      "req": 10,
+      "attacks": 1,
+      "ability": "",
+      "tech": ""
+    },
+    "Martelo de Guerra": {
+      "cat": "MM",
+      "damage": 12,
+      "range": 1,
+      "ammo": null,
+      "hands": 2,
+      "attr": "Corpo",
+      "req": 10,
+      "attacks": 1,
+      "ability": "Impacto Esmagador: ignora 1 de Mitigação.",
+      "tech": ""
+    },
+    "Alabarda": {
+      "cat": "MM",
+      "damage": 10,
+      "range": 2,
+      "ammo": null,
+      "hands": 2,
+      "attr": "Corpo",
+      "req": 8,
+      "attacks": 1,
+      "ability": "",
+      "tech": ""
+    },
+    "Chicote": {
+      "cat": "MM",
+      "damage": 6,
+      "range": 3,
+      "ammo": null,
+      "hands": 1,
+      "attr": "Emoção",
+      "req": 8,
+      "attacks": 2,
+      "ability": "Flagelação: cada acerto causa também 1 de Dano Moral.",
+      "tech": ""
+    },
+    "Motosserra": {
+      "cat": "MM",
+      "damage": 10,
+      "range": 1,
+      "ammo": null,
+      "hands": 2,
+      "attr": "Corpo",
+      "req": 8,
+      "attacks": 1,
+      "ability": "Dilacerar: se atacar sem se mover no turno, ignora toda Mitigação.",
+      "tech": ""
+    },
+    "Espada Energizada": {
+      "cat": "MM",
+      "damage": 8,
+      "range": 1,
+      "ammo": null,
+      "hands": 1,
+      "attr": "Corpo",
+      "req": 6,
+      "attacks": 2,
+      "ability": "Campo de Energia: ignora 1 de Mitigação. Sobrecarga: ignora toda Mitigação; d6=6 explode, causa dano máximo ao portador e quebra.",
+      "tech": ""
+    },
+    "Punho de Energia": {
+      "cat": "MM",
+      "damage": 12,
+      "range": 1,
+      "ammo": null,
+      "hands": 1,
+      "attr": "Corpo",
+      "req": 10,
+      "attacks": 1,
+      "ability": "Antiblindagem como Melta. Sobrecarga: ignora toda Mitigação; d6=6 explode, causa dano máximo ao portador e quebra.",
+      "tech": ""
+    },
+    "Sabre de Luz": {
+      "cat": "MM",
+      "damage": 20,
+      "range": 1,
+      "ammo": null,
+      "hands": 1,
+      "attr": "Mente",
+      "req": 12,
+      "attacks": 2,
+      "ability": "Deflexão (Reação): ao sofrer ataque laser/plasma, faça teste de ataque; se igualar ou superar Defesa do atacante, devolve o disparo original. Psyker pode usar atributo favorecido pertinente em vez de Mente; especialização a definir. Única exceção de dano d20.",
+      "tech": ""
+    }
+  },
+  "upgrades": {
+    "Mira Laser": "Mira +1 passo.",
+    "Mira Telescópica": "Alcance +1.",
+    "Carregador Estendido": "Munição +1.",
+    "Baioneta": "Ataque como Faca em arma Ranged de duas mãos, exceto Heavy.",
+    "Bolter Rounds": "Dano +1 passo; requisito +1 passo (Corpo d6 se nenhum). Apenas disparos cinéticos.",
+    "Hot Shot": "Ignora 1 ponto de Mitigação adicional; apenas laser.",
+    "Silenciador": "Disparo não revela posição. Incompatível com lançadores de granada/foguete, arco/besta, espingarda, lança-chamas e Heavy.",
+    "Mira Térmica": "Testes de detecção pela visão +1 passo.",
+    "Compensador": "Uma vez por combate, rerrole teste de ataque fracassado."
   }
 };
