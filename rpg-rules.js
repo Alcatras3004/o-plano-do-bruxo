@@ -510,5 +510,119 @@ window.RPG={
     "Refluxo Psíquico — sofre 1 de dano.",
     "Perturbação — -2 no próximo teste.",
     "Sussurros — sem efeito mecânico."
+  ],
+  "origins": {
+    "Militar": [
+      "Tática",
+      "Camaradagem",
+      "+2 em testes sociais com militares aliados."
+    ],
+    "Aristocrata": [
+      "Influência",
+      "Sangue Nobre",
+      "Acesso aos círculos sociais da elite de sua civilização."
+    ],
+    "Criminoso": [
+      "Subterfúgio",
+      "Submundo",
+      "Sabe localizar contatos e mercados clandestinos."
+    ],
+    "Acadêmico": [
+      "Erudição",
+      "Fonte Confiável",
+      "Uma vez por cena, pode solicitar ao mestre uma informação relacionada à sua formação acadêmica."
+    ],
+    "Mercador": [
+      "Logística",
+      "Olho para Negócios",
+      "Identifica o valor comercial aproximado de mercadorias."
+    ],
+    "Operário": [
+      "Tecnologia",
+      "Mãos à Obra",
+      "+2 em testes relacionados ao trabalho industrial de sua especialidade."
+    ],
+    "Religioso": [
+      "Ocultismo",
+      "Irmãos de Fé",
+      "Pode solicitar abrigo e assistência a membros de sua religião."
+    ],
+    "Colonizador": [
+      "Sobrevivência",
+      "Pioneiro",
+      "+2 em testes para encontrar recursos naturais."
+    ],
+    "Espacial": [
+      "Navegação",
+      "Filho das Estrelas",
+      "Ignora penalidades comuns de gravidade reduzida ou nula."
+    ],
+    "Artista": [
+      "Influência",
+      "Espetáculo",
+      "+2 em testes para entreter ou distrair uma audiência."
+    ],
+    "Escravo": [
+      "Vontade",
+      "Insubmisso",
+      "+2 para resistir à coerção e intimidação."
+    ],
+    "Agente": [
+      "Subterfúgio",
+      "Identidade Falsa",
+      "Possui identidade alternativa com documentação apropriada."
+    ],
+    "Diplomata": [
+      "Erudição",
+      "Etiqueta",
+      "+2 para compreender costumes e protocolos sociais."
+    ],
+    "Caçador": [
+      "Sobrevivência",
+      "Conhecimento da Presa",
+      "+2 para identificar hábitos e comportamentos de criaturas."
+    ],
+    "Médico": [
+      "Medicina",
+      "Juramento",
+      "+2 para estabilizar personagens em estado crítico."
+    ],
+    "Órfão": [
+      "Vontade",
+      "Por Conta Própria",
+      "Uma vez por cena, pode refazer um teste de sobrevivência realizado sem auxílio de aliados."
+    ]
+  },
+  "extremes": [
+    {
+      "high": [
+        "Auge Físico",
+        "1 de Mitigação natural e +1 de dano corpo a corpo."
+      ],
+      "low": [
+        "Fragilidade",
+        "Sofre +1 de dano de ataques físicos."
+      ]
+    },
+    {
+      "high": [
+        "Intelecto Superior",
+        "Uma vez por cena, refaz um teste que envolva Mente, mantendo o melhor resultado."
+      ],
+      "low": [
+        "Raciocínio Limitado",
+        "−2 para compreender informações complexas ou tecnologias desconhecidas."
+      ]
+    },
+    {
+      "high": [
+        "Espírito Inabalável",
+        "Vantagem para resistir ao Medo, Pânico, manipulação mental e influência da Disformidade."
+      ],
+      "low": [
+        "Espírito Vulnerável",
+        "Desvantagem nesses mesmos testes."
+      ]
+    }
   ]
 };
