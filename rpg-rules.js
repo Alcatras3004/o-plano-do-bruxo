@@ -1,0 +1,514 @@
+window.RPG={
+  "attributes": [
+    "Corpo",
+    "Mente",
+    "Emoção"
+  ],
+  "groups": {
+    "Marciais": [
+      "Combate",
+      "Balística",
+      "Tática"
+    ],
+    "Exploração": [
+      "Atletismo",
+      "Sobrevivência",
+      "Subterfúgio"
+    ],
+    "Científicos": [
+      "Tecnologia",
+      "Medicina",
+      "Ciência"
+    ],
+    "Sociais": [
+      "Influência",
+      "Comando",
+      "Erudição"
+    ],
+    "Extraordinários": [
+      "Ocultismo",
+      "Psionismo",
+      "Vontade"
+    ],
+    "Espaciais": [
+      "Pilotagem",
+      "Navegação",
+      "Logística"
+    ]
+  },
+  "classes": {
+    "Combatente": {
+      "a": [
+        0,
+        1
+      ],
+      "s": [
+        "Combate",
+        "Balística",
+        "Atletismo"
+      ],
+      "powers": [
+        [
+          "Táticas de Assalto",
+          "Seu próximo ataque causa +1 de dano."
+        ],
+        [
+          "Armadura do Desprezo",
+          "Recebe 1 de Mitigação contra o próximo ataque sofrido."
+        ],
+        [
+          "CQC",
+          "Causa +1 de dano corpo a corpo. Se o alvo for do seu tamanho, também o derruba."
+        ]
+      ]
+    },
+    "Engenheiro": {
+      "a": [
+        1,
+        0
+      ],
+      "s": [
+        "Tecnologia",
+        "Ciência",
+        "Pilotagem"
+      ],
+      "powers": [
+        [
+          "Engenharia de Campo",
+          "Cura 1 ponto de vida de um veículo, alvo mecânico ou item."
+        ],
+        [
+          "Protocolo de Invasão",
+          "O alvo tem Desvantagem para resistir ao seu hack."
+        ],
+        [
+          "Sobrecarga",
+          "Armas de energia aliadas causam +1 de dano nesta rodada."
+        ]
+      ]
+    },
+    "Ranger": {
+      "a": [
+        0,
+        1
+      ],
+      "s": [
+        "Sobrevivência",
+        "Subterfúgio",
+        "Navegação"
+      ],
+      "powers": [
+        [
+          "Marca do Caçador",
+          "Marca um alvo por 1 dia. Seus ataques contra ele causam +1 de dano; recebe +2 para rastreá-lo."
+        ],
+        [
+          "Passos Fantasma",
+          "+2 em testes para se esconder ou permanecer escondido."
+        ],
+        [
+          "Lore — Xenos",
+          "+2 para identificar arte, idiomas, culturas e rastros alienígenas."
+        ]
+      ]
+    },
+    "Comandante": {
+      "a": [
+        2,
+        1
+      ],
+      "s": [
+        "Comando",
+        "Influência",
+        "Tática"
+      ],
+      "powers": [
+        [
+          "Voz de Comando",
+          "Entra na Estância de Comando. Sofre +1 de dano sempre que recebe dano. A primeira ordem a cada turno concede aos aliados que a seguirem +2 nos testes ou +1 de dano."
+        ],
+        [
+          "Siga Meu Exemplo",
+          "Um aliado refaz um teste e mantém o melhor resultado."
+        ],
+        [
+          "Fiel Escudeiro",
+          "Está sempre acompanhado de um NPC de sua facção, condizente com sua patente."
+        ]
+      ]
+    },
+    "Cientista": {
+      "a": [
+        1,
+        2
+      ],
+      "s": [
+        "Ciência",
+        "Medicina",
+        "Erudição"
+      ],
+      "powers": [
+        [
+          "Medicina de Campo",
+          "Cura 1 ponto de vida de um alvo orgânico."
+        ],
+        [
+          "Análise Biológica",
+          "Identifica uma vulnerabilidade de uma criatura. O próximo ataque contra ela causa +1 de dano."
+        ],
+        [
+          "Estimulante Experimental",
+          "Um aliado recebe +2 em testes de Corpo nesta rodada."
+        ]
+      ]
+    },
+    "Mago": {
+      "a": [
+        1,
+        2
+      ],
+      "s": [
+        "Ocultismo",
+        "Psionismo",
+        "Vontade"
+      ],
+      "type": "school",
+      "special": "Mana máxima igual ao dado de Mente. Recupera toda a Mana após 8 horas de sono. Pode conjurar enquanto possuir Mana; truques são gratuitos.",
+      "schools": {
+        "Feitiçaria Pedrilhante": [
+          [
+            "Estalo Pedrilhante",
+            "Lança um feixe de magia cristalina.",
+            0
+          ],
+          [
+            "Escudo Pedrilhante",
+            "1 de Mitigação para até dois alvos contra o próximo ataque de cada um.",
+            1
+          ],
+          [
+            "Flechalma Pedrilhante",
+            "Projétil cristalino que causa +1 de dano mágico.",
+            1
+          ],
+          [
+            "Lançalma Pedrilhante",
+            "Projétil cristalino que causa +2 de dano mágico.",
+            2
+          ]
+        ],
+        "Feitiçaria Elemental": [
+          [
+            "Cinese",
+            "Manipula o elemento escolhido.",
+            0
+          ],
+          [
+            "Revestimento Elemental",
+            "Uma arma causa +1 de dano do elemento nesta rodada.",
+            1
+          ],
+          [
+            "Dobra Elemental",
+            "Redireciona ataque ou manifestação do elemento. Conta como ataque; se falhar, não acerta nem redireciona.",
+            1
+          ],
+          [
+            "Tempestade Elemental",
+            "Cria zona de dano, causando +1 de dano a todos na área. Duração a definir.",
+            2
+          ]
+        ],
+        "Feitiçaria Sacramentada": [
+          [
+            "Luz Punitiva",
+            "Dispara um feixe de luz sagrada.",
+            0
+          ],
+          [
+            "Acalentar",
+            "Cura 1d6 de vida de um alvo.",
+            1
+          ],
+          [
+            "Bênção",
+            "Concede +2 a qualquer teste. Custo provisório.",
+            1
+          ],
+          [
+            "Escudo de Graça",
+            "Todos os aliados recebem Mitigação igual ao atributo Emoção do conjurador. Duração e forma de cálculo a definir.",
+            2
+          ]
+        ]
+      }
+    },
+    "Psyker": {
+      "a": [
+        2,
+        1
+      ],
+      "s": [
+        "Psionismo",
+        "Vontade",
+        "Ocultismo"
+      ],
+      "type": "school",
+      "special": "Pode conjurar sem gastar Mana, fazendo um teste de Vontade para resistir à Disformidade. Se falhar, o poder se manifesta e ocorre um Fenômeno Psíquico. Mana máxima igual ao dado de Mente e descanso de 8 horas (proposta).",
+      "schools": {
+        "Sensitivo": [
+          [
+            "Impulso da Força",
+            "Empurra ou puxa um alvo.",
+            1
+          ],
+          [
+            "Meditação",
+            "Recebe Mitigação e fica atordoado; no turno seguinte recupera 2 de Mana e encerra a condição. Quantidade de Mitigação a definir.",
+            1
+          ],
+          [
+            "Truque da Mente",
+            "Realiza teste para manipular a mente de alguém. Custo provisório.",
+            1
+          ]
+        ],
+        "Algoz": [
+          [
+            "Estrangulamento da Força",
+            "Imobiliza o alvo e causa seu dano. Reativar contra alvo já afetado não custa Mana.",
+            1
+          ],
+          [
+            "Ódio Absoluto",
+            "Ao sofrer dano de inimigo, recupera 1 de Mana, uma vez por rodada (proposta).",
+            0
+          ],
+          [
+            "Relâmpagos da Força",
+            "Relâmpagos se propagam entre inimigos próximos, causando dano a todos.",
+            2
+          ]
+        ],
+        "Sancionado": [
+          [
+            "Contemplação da Ruína",
+            "Alvo testa Vontade: falha causa Medo e dano integral; sucesso, metade do dano.",
+            1
+          ],
+          [
+            "Maldição do Espírito Máquina",
+            "Atordoa alvo mecânico; a partir do segundo uso contra o mesmo alvo, ele pode testar para resistir.",
+            1
+          ],
+          [
+            "Romper Alma",
+            "Alvo testa resistência: falha sofre dano avassalador, sucesso metade. Alvos sem alma são imunes.",
+            3
+          ]
+        ]
+      }
+    },
+    "Cultista": {
+      "a": [
+        2,
+        0
+      ],
+      "s": [
+        "Ocultismo",
+        "Vontade",
+        "Influência"
+      ],
+      "type": "cult",
+      "special": "A Corrupção é acessível a todos, mas o Cultista busca ativamente o poder do Caos. Mana igual ao dado de Mente e recuperação após 8 horas (proposta).",
+      "powers": [
+        [
+          "Pacto Sombrio",
+          "Gasta 1 de Mana e pede um favor a qualquer Deus do Caos. O teste depende do pedido e da afinidade divina. O Deus pode exigir algo em troca."
+        ],
+        [
+          "Bênção Caótica",
+          "Passiva sempre ativa, escalonada pela Corrupção do Deus de devoção."
+        ],
+        [
+          "O Preço do Poder",
+          "Recupera 2 de Mana, recebe 1 de Corrupção e rola 1d6 para consequência adicional."
+        ]
+      ]
+    }
+  },
+  "races": {
+    "Humano Terráqueo": {
+      "a": -1,
+      "n": "Orgânico, Humanoide",
+      "p": "Serviço Militar",
+      "d": "Proficiência com todas as armas simples e táticas."
+    },
+    "Humano Marciano": {
+      "a": 1,
+      "n": "Orgânico, Mecânico, Humanoide",
+      "p": "Culto da Máquina",
+      "d": "Uma vez por combate, cura 1d6 de vida de uma máquina ou alvo mecânico. Pode receber cura orgânica e reparação."
+    },
+    "Clone": {
+      "a": 0,
+      "n": "Orgânico, Humanoide",
+      "p": "Por Meus Irmãos",
+      "d": "Na primeira vez em que chegar a 0 de vida, passa automaticamente no teste de morte e se levanta com 1 de vida. Recarga a definir."
+    },
+    "Astartes": {
+      "a": 0,
+      "b": 3,
+      "n": "Orgânico, Humanoide, Sobre-humano",
+      "p": "Não Conhecerão Medo",
+      "d": "Imune a Medo e Pânico. Fisiologia sobre-humana; não pode descumprir ordens diretas de superiores legítimos. Limite de Corpo d12."
+    },
+    "Elfo": {
+      "a": 2,
+      "n": "Orgânico, Humanoide",
+      "p": "Caminho dos Ancestrais",
+      "variants": {
+        "Azuriani": [
+          "Herança Psíquica",
+          "+2 de Mana máxima."
+        ],
+        "Exodita": [
+          "Elo Primal",
+          "+2 para interagir, domesticar ou comandar criaturas não sapientes."
+        ],
+        "Halerquin": [
+          "Proteção do Deus Risonho",
+          "Vantagem para resistir à Disformidade e à Corrupção."
+        ],
+        "Drukhari": [
+          "Alimentar-se da Dor",
+          "Pode reduzir dano do ataque para 1; alvo testa Vontade ou fica com Medo."
+        ],
+        "Ynnari": [
+          "Força dos Caídos",
+          "Quando aliado chega a 0 de vida ou morre, recupera 2 de Mana e recebe +1 de dano no próximo ataque. Não ativa duas vezes pela mesma queda e morte."
+        ]
+      }
+    },
+    "Ork": {
+      "a": 0,
+      "n": "Orgânico, Humanoide; fisiologia fúngica",
+      "p": "WAAAGH!!",
+      "d": "Ao obter máximo em um dado de dano, rola outro do mesmo tipo e soma. Repete sem limite. Dado de Mente diminui um passo (mínimo d4)."
+    },
+    "Goblin": {
+      "a": 1,
+      "n": "Orgânico, Humanoide",
+      "p": "Poder da Crença",
+      "d": "Pode operar armas sem munição adequada ou consertar equipamentos sem materiais se FALHAR em Mente + Tecnologia. Se passar, não funciona. Tecnologia aumenta um passo."
+    },
+    "Tritão": {
+      "a": 1,
+      "n": "Orgânico, Humanoide, Anfíbio",
+      "p": "Herança Abissal",
+      "d": "Respira dentro e fora da água.",
+      "variants": {
+        "Morgawr": [
+          "Supremacia Psíquica",
+          "+2 em Psionismo e para resistir a poderes mentais."
+        ],
+        "Kaminoano": [
+          "Perfeição Genética",
+          "Cura orgânica adicional de +1 por passo de Mente acima de d4."
+        ],
+        "Atlan": [
+          "Mercador Nato",
+          "+2 para convencer mercadores a comprar mais caro ou vender mais barato."
+        ]
+      }
+    },
+    "Protoss": {
+      "a": 2,
+      "n": "Orgânico, Humanoide",
+      "p": "Escudo Psiônico",
+      "d": "Uma vez por combate, 1 de Mitigação contra o próximo ataque. Comunicação telepática; alimenta-se de luz."
+    },
+    "Necron": {
+      "a": 0,
+      "n": "Mecânico, Humanoide, Sem alma",
+      "p": "Protocolos de Reanimação",
+      "d": "Ao iniciar turno com 0 de vida, antes de teste de morte, rola 1d6. Em 6, volta com 1 de vida sem teste de morte; em 1–5, testa normalmente."
+    },
+    "Androide": {
+      "a": 1,
+      "n": "Mecânico, Humanoide, Sem alma",
+      "p": "Protocolo Adaptativo",
+      "d": "Uma vez por combate, aumenta um saber em um passo até o fim do combate (máximo d12). Não respira, come ou bebe; imune a doenças e venenos biológicos; reparação mecânica; vulnerável a hacks."
+    },
+    "Meio-demônio": {
+      "a": 2,
+      "n": "Orgânico, Humanoide, Demoníaco",
+      "p": "Sangue Profano",
+      "d": "Uma vez por cena, usa a dádiva escolhida. Começa com 1 de Corrupção permanente de sua ascendência (proposta).",
+      "variants": {
+        "Khorne": [
+          "Sangue da Carnificina",
+          "+2 de dano em um ataque corpo a corpo."
+        ],
+        "Nurgle": [
+          "Carne Imperecível",
+          "Recupera 1d6 de vida."
+        ],
+        "Tzeentch": [
+          "Destino Distorcido",
+          "Refaz um teste próprio, mantendo o melhor resultado."
+        ],
+        "Slaanesh": [
+          "Perfeição Antinatural",
+          "Aumenta um dado de atributo em um passo até fim da rodada."
+        ]
+      }
+    },
+    "Alienígena Sortido": {
+      "a": -1,
+      "n": "Definida pela espécie",
+      "p": "Biologia Exótica",
+      "d": "Escolha o atributo favorecido e descreva habilidade e fraqueza raciais, com aprovação do mestre."
+    }
+  },
+  "gods": [
+    "Khorne",
+    "Nurgle",
+    "Tzeentch",
+    "Slaanesh"
+  ],
+  "blessings": {
+    "Khorne": [
+      "Sede de Sangue",
+      "+1/+2/+3 de dano corpo a corpo."
+    ],
+    "Nurgle": [
+      "Dádiva do Avô",
+      "+1/+2/+3 de Mitigação."
+    ],
+    "Tzeentch": [
+      "Fios do Destino",
+      "+1/+2/+3 em testes de Pacto Sombrio."
+    ],
+    "Slaanesh": [
+      "Perfeição Profana",
+      "+1/+2/+3 em testes de um saber escolhido."
+    ]
+  },
+  "price": [
+    "Incursão Demoníaca — invoca um demônio acidentalmente.",
+    "Aberração — cria um Warp Spawn hostil.",
+    "Ruptura da Disformidade — 1 de dano em área, incluindo o Cultista.",
+    "Refluxo — sofre 1 de dano que ignora Mitigação.",
+    "Mácula — recebe mais 1 de Corrupção.",
+    "Favor do Caos — nenhuma consequência adicional."
+  ],
+  "phenomena": [
+    "Perigos da Disformidade — uma entidade se manifesta.",
+    "Ruptura Psíquica — explosão causa 1 de dano a todos ao redor, inclusive Psyker.",
+    "Sobrecarga Mental — atordoado até próximo turno.",
+    "Refluxo Psíquico — sofre 1 de dano.",
+    "Perturbação — -2 no próximo teste.",
+    "Sussurros — sem efeito mecânico."
+  ]
+};
