@@ -354,7 +354,7 @@ window.RPG={
       "a": 0,
       "n": "Orgânico, Humanoide",
       "p": "Por Meus Irmãos",
-      "d": "Na primeira vez em que chegar a 0 de vida, passa automaticamente no teste de morte e se levanta com 1 de vida. Recarga a definir."
+      "d": "A primeira utilização de Romper Limites é automaticamente bem-sucedida. Recupera 1 de Vida; conta como utilização. Recarga ainda a definir."
     },
     "Astartes": {
       "a": 0,
@@ -432,7 +432,7 @@ window.RPG={
       "a": 0,
       "n": "Mecânico, Humanoide, Sem alma",
       "p": "Protocolos de Reanimação",
-      "d": "Ao iniciar turno com 0 de vida, antes de teste de morte, rola 1d6. Em 6, volta com 1 de vida sem teste de morte; em 1–5, testa normalmente."
+      "d": "No início de cada turno em que estiver Moribundo, rola 1d6. Em 6, recupera 1 de Vida e sai da condição. Em 1–5, permanece Moribundo."
     },
     "Androide": {
       "a": 1,
@@ -624,5 +624,128 @@ window.RPG={
         "Desvantagem nesses mesmos testes."
       ]
     }
-  ]
+  ],
+  "terrain": {
+    "Comum": {
+      "cost": 1,
+      "def": 0,
+      "heal": 0
+    },
+    "Obstáculos": {
+      "cost": 2,
+      "def": 1,
+      "heal": 0
+    },
+    "Trincheira": {
+      "cost": 2,
+      "def": 2,
+      "heal": 1
+    },
+    "Difícil": {
+      "cost": 3,
+      "def": -1,
+      "heal": 0
+    }
+  },
+  "actionTypes": {
+    "Movimento": "Deslocamento e mobilidade.",
+    "Magia": "Conjuração defensiva, curativa ou de suporte.",
+    "Ataque": "Ação ofensiva, inclusive magia ofensiva.",
+    "Social": "Comando e interações sociais.",
+    "Utilidade": "Suporte convencional e equipamentos.",
+    "Passiva": "Efeito permanente ou automático; não consome ação."
+  },
+  "actionIcons": {
+    "Movimento": "M5 3H17V14L24 18V23H3V16L5 12Z M3 20H24 M7 7H14 M7 10H14",
+    "Magia": "M12 2C15 7 21 10 21 16A9 9 0 0 1 3 16C3 12 6 9 8 6C7 12 12 13 12 2Z",
+    "Ataque": "M4 20L20 4M15 4H20V9M3 16L8 21M3 21L6 18",
+    "Social": "M12 3A4 4 0 1 0 12 11A4 4 0 1 0 12 3 M3 21V18Q3 13 12 13Q21 13 21 18V21Z",
+    "Utilidade": "M21 3L16 8L12 4L8 8L10 12L3 19L5 21L12 14L16 16L20 12L16 8",
+    "Passiva": "M2 19H22M5 16A7 7 0 0 1 19 16M12 2V6M3 7L6 10M21 7L18 10M1 13H4M20 13H23"
+  },
+  "actionMap": {
+    "Táticas de Assalto": "Utilidade",
+    "Armadura do Desprezo": "Utilidade",
+    "Engenharia de Campo": "Utilidade",
+    "Protocolo de Invasão": "Utilidade",
+    "Sobrecarga": "Utilidade",
+    "Marca do Caçador": "Utilidade",
+    "Medicina de Campo": "Utilidade",
+    "Análise Biológica": "Utilidade",
+    "Estimulante Experimental": "Utilidade",
+    "O Preço do Poder": "Magia",
+    "Passos Fantasma": "Movimento",
+    "Voz de Comando": "Social",
+    "Siga Meu Exemplo": "Social",
+    "CQC": "Ataque",
+    "Estalo Pedrilhante": "Ataque",
+    "Flechalma Pedrilhante": "Ataque",
+    "Lançalma Pedrilhante": "Ataque",
+    "Dobra Elemental": "Ataque",
+    "Tempestade Elemental": "Ataque",
+    "Luz Punitiva": "Ataque",
+    "Estrangulamento da Força": "Ataque",
+    "Relâmpagos da Força": "Ataque",
+    "Contemplação da Ruína": "Ataque",
+    "Maldição do Espírito Máquina": "Ataque",
+    "Romper Alma": "Ataque",
+    "Sangue da Carnificina": "Ataque",
+    "Alimentar-se da Dor": "Ataque",
+    "Cinese": "Magia",
+    "Escudo Pedrilhante": "Magia",
+    "Revestimento Elemental": "Magia",
+    "Acalentar": "Magia",
+    "Bênção": "Magia",
+    "Escudo de Graça": "Magia",
+    "Impulso da Força": "Magia",
+    "Meditação": "Magia",
+    "Truque da Mente": "Magia",
+    "Pacto Sombrio": "Magia",
+    "Fiel Escudeiro": "Passiva",
+    "Bênção Caótica": "Passiva",
+    "Ódio Absoluto": "Passiva",
+    "Limites da Mente": "Passiva",
+    "Lore — Xenos": "Passiva",
+    "Não Conhecerão Medo": "Passiva",
+    "WAAAGH!!": "Passiva",
+    "Protocolos de Reanimação": "Passiva",
+    "Por Meus Irmãos": "Passiva",
+    "Serviço Militar": "Passiva",
+    "Herança Psíquica": "Passiva",
+    "Elo Primal": "Passiva",
+    "Proteção do Deus Risonho": "Passiva",
+    "Força dos Caídos": "Passiva",
+    "Supremacia Psíquica": "Passiva",
+    "Perfeição Genética": "Passiva",
+    "Mercador Nato": "Passiva",
+    "Auge Físico": "Passiva",
+    "Fragilidade": "Passiva",
+    "Intelecto Superior": "Passiva",
+    "Raciocínio Limitado": "Passiva",
+    "Espírito Inabalável": "Passiva",
+    "Espírito Vulnerável": "Passiva",
+    "Culto da Máquina": "Utilidade",
+    "Poder da Crença": "Utilidade",
+    "Escudo Psiônico": "Magia",
+    "Protocolo Adaptativo": "Utilidade",
+    "Carne Imperecível": "Magia",
+    "Destino Distorcido": "Magia",
+    "Perfeição Antinatural": "Magia",
+    "Camaradagem": "Passiva",
+    "Sangue Nobre": "Passiva",
+    "Submundo": "Passiva",
+    "Fonte Confiável": "Utilidade",
+    "Olho para Negócios": "Passiva",
+    "Mãos à Obra": "Passiva",
+    "Irmãos de Fé": "Social",
+    "Pioneiro": "Passiva",
+    "Filho das Estrelas": "Passiva",
+    "Espetáculo": "Passiva",
+    "Insubmisso": "Passiva",
+    "Identidade Falsa": "Passiva",
+    "Etiqueta": "Passiva",
+    "Conhecimento da Presa": "Passiva",
+    "Juramento": "Passiva",
+    "Por Conta Própria": "Utilidade"
+  }
 };
