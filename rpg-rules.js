@@ -747,5 +747,102 @@ window.RPG={
     "Conhecimento da Presa": "Passiva",
     "Juramento": "Passiva",
     "Por Conta Própria": "Utilidade"
+  },
+  "conditions": {
+    "Sangramento": [
+      "Física",
+      true,
+      "1 de dano por stack ao final do turno, ignorando Mitigação. Até tratamento."
+    ],
+    "Fraturado": [
+      "Física",
+      true,
+      "Reduz Corpo em 1 passo por stack, até tratamento."
+    ],
+    "Atordoado": [
+      "Física",
+      false,
+      "Não realiza ações voluntárias; passivas continuam funcionando."
+    ],
+    "Imobilizado": [
+      "Física",
+      false,
+      "Não realiza ações de Movimento."
+    ],
+    "Derrubado": [
+      "Física",
+      false,
+      "−1 de Defesa; gasta 2 pontos de Movimento para levantar."
+    ],
+    "Cego": [
+      "Física",
+      true,
+      "Reduz em 1 passo por stack os dados de testes que dependam da visão."
+    ],
+    "Envenenado": [
+      "Física",
+      true,
+      "1 de dano por stack ao final do turno, ignorando Mitigação. Até tratamento ou fim do efeito."
+    ],
+    "Medo": [
+      "Mental",
+      true,
+      "Reduz Emoção em 1 passo por stack. Não se aproxima voluntariamente da fonte; com 3 ou mais stacks, gasta todos os recursos possíveis para fugir. Geralmente causa Dano Moral."
+    ],
+    "Pânico": [
+      "Mental",
+      false,
+      "Rola 1d6 junto a cada teste; descarta resultados inferiores ao Dado de Pânico. O d6 não soma ao teste. Ao obter 6, termina a condição."
+    ],
+    "Confuso": [
+      "Mental",
+      true,
+      "Reduz Mente em 1 passo por stack e impede conjurações."
+    ],
+    "Desmoralizado": [
+      "Mental",
+      false,
+      "Perde 1 de Moral sempre que falha em um teste."
+    ],
+    "Enfurecido": [
+      "Mental",
+      false,
+      "Prioriza ações ofensivas; +1 de dano corpo a corpo e −2 de Defesa."
+    ],
+    "Encantado": [
+      "Mental",
+      false,
+      "Não pode atacar quem o encantou e deve se aproximar dele."
+    ],
+    "Em Chamas": [
+      "Ambiental",
+      true,
+      "1 de dano e 1 de Dano Moral por stack ao final do turno. Pode gastar 3 pontos de Movimento para apagar as chamas."
+    ],
+    "Congelado": [
+      "Ambiental",
+      true,
+      "−2 de Movimento e −1 de Defesa por stack. Se não houver mais Movimento para perder, perde o turno inteiro."
+    ],
+    "Lentidão": [
+      "Ambiental",
+      true,
+      "−2 de Movimento por stack. Se não houver mais Movimento para perder, fica Atordoado."
+    ],
+    "Sufocado": [
+      "Ambiental",
+      false,
+      "1 de dano por turno que ignora Mitigação enquanto não puder respirar."
+    ],
+    "Irradiado": [
+      "Ambiental",
+      false,
+      "Impede cura convencional e causa 1 de dano por turno que ignora Mitigação."
+    ],
+    "Corroído": [
+      "Ambiental",
+      false,
+      "Perde 1 de Mitigação ao final do turno, mínimo zero; restauração por tratamento ou reparação."
+    ]
   }
 };
